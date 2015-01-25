@@ -8,5 +8,6 @@ Void
 ### Code example
 ```Javascript
 var index = 0;
+
 LightingEngine.removeForeground(index);
 ```
