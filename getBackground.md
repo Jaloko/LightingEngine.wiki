@@ -8,5 +8,6 @@ The getBackground function gets a background [[polygon|Polygon]] based on the in
 ### Code example
 ```Javascript
 var index = 0;
+
 LightingEngine.getBackground(index);
 ```
