@@ -1,5 +1,5 @@
 ### Description
-The createPolygon function creates a polygon based on the parameter values given to it. Polygons created with this function will always have equal face sizes based on the 'faceSize' parameter. Currently the x and y positions of polygons are actually in the center of the polygon. Once a polygon has been created the next time the [[render|render]] function is called it will be drawn.
+The createPolygon function creates a [[polygon|Polygon]] based on the parameter values given to it. Polygons created with this function will always have equal face sizes based on the 'faceSize' parameter. Currently the x and y positions of polygons are actually in the center of the [[polygon|Polygon]]. Once a [[polygon|Polygon]] has been created the next time the [[render|render]] function is called it will be drawn.
 ### Parameters
 * x - x position of the polygon
 * y - y position of the polygon
