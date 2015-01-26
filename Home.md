@@ -1,1 +1,3 @@
 Welcome to the LightingEngine wiki!
+
+All the information that is needed to use the Lighting Engine can be found in this wiki. Each wiki page should have a code example to make things easier to understand. I also made a quick [[getting started|Getting Started]] tutorial which explains the basics and what you need to do to get started. This tutorial does expect you know the basics of HTML and Javascript.
