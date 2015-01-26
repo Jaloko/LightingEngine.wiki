@@ -1,5 +1,5 @@
 ### Description
-The createCustomPolygon function creates a polygon based on the parameter values given to it. The difference between this function and the [[createPolygon|createPolygon]] function is that this function is for drawing textures that may not be a square. A parameter of this function is vertices, this means if the polygon is in the foreground you can create custom polygonal shadows. This function is similar to the [[createSquare|createSquare]] function.
+The createCustomPolygon function creates a [[polygon|Polygon]] based on the parameter values given to it. The difference between this function and the [[createPolygon|createPolygon]] function is that this function is for drawing textures that may not be a square. A parameter of this function is vertices, this means if the [[polygon|Polygon]] is in the foreground you can create custom polygonal shadows. This function is similar to the [[createSquare|createSquare]] function.
 ### Parameters
 * x - x position of the polygon
 * y - y position of the polygon
