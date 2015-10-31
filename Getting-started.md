@@ -5,10 +5,10 @@ First your going to need all the files in the [dist](https://github.com/Jaloko/L
 <html>
 	<head>
 		<script type="text/javascript" src="js/gl-matrix-min.js"></script>
-		<script type="text/javascript" src="js/LightingEngine.min.js"></script>
+		<script type="text/javascript" src="js/le.min.js"></script>
 ```
 
-Next you will need a separate javascript file where you can write your program using the Lighting Engine something like 'my-project.js' will be fine. It also needs to be referenced in the HTML document.
+Next you will need a separate JavaScript file where you can write your application using the Lighting Engine something like 'my-project.js' will be fine. It also needs to be referenced in the HTML document.
 
 ```html
 		<script type="text/javascript" src="js/my-project.js"></script>
@@ -19,66 +19,77 @@ You also need a canvas element so we have somewhere to draw to. Along with that 
 
 ```html
 	<body onload="init();">
-		<canvas id="canvas" width="1280" height="720"></canvas>
+		<canvas id="canvas" width="960" height="560"></canvas>
 	</body>
 </html>
 ```
 
-Now we can begin with the javascript.
+Now we can begin with the JavaScript.
 
-### Program initialization
+### Program initialisation
 
-In the my-project.js' file we created we need to get everything initialized. First the canvas element must be obtained and set to a variable so we can use it. Then we need to start the Lighting Engine with that canvas element.
+In the my-project.js' file we created we need to get everything initialised. First the canvas element must be obtained so that the Lighting Engine knows what its rendering to. Then we need to create a scene. The scene acts as a container for all objects we want to render to the canvas.
 
 ```javascript
-var canvas, le;
+var scene, renderer;
 
 function init() {
-	canvas = document.getElementById("canvas");
-	le = new LightingEngine(canvas);
+	// Get html canvas element
+	var canvas = document.getElementById("canvas");
+	// Initialise the scene
+	scene = new LE.Scene();
 ```
 
-Before we initialize the engine with the [[init|init]] function we push to the engine what we want to be drawn (note you can create engine objects after the [[init|init]] function has been called). We are going to create a green pentagon and a red point [[light|Light]]. To do this we need a colour object with r, g, b, a values that range between 0 and 255. We parse that into the [[createPolygon|createPolygon]] function along with a bunch of other relevant parameters to create our green pentagon.
-
-To create the red point [[light|Light]] we need to first set the engines [[light|Light]] colour. We do this with the [[setLightColour|setLightColour]] function. This is the same as before the r, g, b values need to range from 0 to 255. Lastly we create the point [[light|Light]].
+The scene is currently empty. We need to add Lighting Engine objects to the scene so that there is something to render. We are going to create a red light, a green light and a dark gray square. To do this we utilise the point  light, polygon and colour classes as shown below. Creating lights is simple, we simply give them a position and a colour. To create a square we need to give the polygon class vertices as a parameter. The 'LE.Vertices.square(width, height)' function can be used to generate vertices for a square. We now parse in a position, those vertices and a colour and we are done with our polygon.
 
 ```javascript
-    var colour = { r: 0, g: 125, b: 0, a: 255 };
-    le.createPolygon(100, 100, 5, 50, colour, true);
-    le.setLightColour(255, 0, 0);
-    le.createPointLight(200, 200);
+	// Create lights and a polygon
+	var redLight = new LE.PointLight( { x: 355, y: 280, colour: new LE.Colour(255, 0, 0, 255) } );
+	var greenLight = new LE.PointLight( { x: 605, y: 280, colour: new LE.Colour(0, 255, 0, 255) } );
+	var polygon = new LE.Polygon( { 
+		x: 455, 
+		y: 255, 
+		vertices: LE.Vertices.square(50, 50),
+		colour: new LE.Colour(50, 50, 50, 255) 
+	} );
 ```
 
-Now the engines [[init|init]] function needs to be called. What this simply does is initialize webgl and the shaders. If we have created some [[polygons|Polygon]] and [[lights|Light]] it will also initialize the buffers and textures. Once this is done the engine is ready to draw to the canvas.
+Now that we have our objects we add them to the scene. To make sure the polygon casts shadows we use the 'addShadowObject' function. Now we can initialise the renderer, we simply attach the canvas and scene as parameters and we are almost good to go.
 
 ```javascript
-	le.init();
+	// Add lights and polygon to the scene
+	scene.addLight(redLight);
+	scene.addLight(greenLight);
+	scene.addShadowObject(polygon);
+	// Finally initialise the renderer with the canvas and scene
+	renderer = new LE.WebGLRenderer( { canvas: canvas, scene: scene } );
 ```
 
-To get the Lighting Engine to update and render we need a loop. So an update function is called which starts that loop. This finishes the programs init function.
+To get the Lighting Engine to update and render we need a loop. So an update function is called which starts that loop. This finishes the applications init function.
 
 ```javascript
+	// Start the loop
 	update();
 }
 
 ```
 
 ### The loop
-The engine needs to be updated every frame so it makes sure things like shadow positions are in the right place. To do this we call the Lighting Engines [[update|update]] function. The Lighting Engine also needs to render every frame so to keep our code tidy we create a seperate render function in the program. This is called in the update function because it needs to be in the loop. To finish off our update function and to make sure it loops we call 'requestAnimationFrame(update)' which is just a recursive call to our update function.
+The Lighting Engine needs to render every frame so we create a separate render function in the program. This is called in the update function because it needs to be in the loop. To finish off our update function and to make sure it loops we call 'requestAnimationFrame(update)' which is just a recursive call to our update function. The reason we have both an update and a render function is so that our logic code can be separated from our render code. Doing so in this example is a bit redundant but is good practice.
 
 ```javascript
 function update() {
-	le.update();
 	render();
 	requestAnimationFrame(update);
 }
 ```
 
-Just like before for the Lighting Engine to render every frame the engines [[render|render]] function must be called. This is all that needs to be done here.
+The canvas should be cleared every frame so we call the renderers 'clear' function. We also want our scenes objects to be rendered every frame so we call the 'render' function.
 
 ```javascript
 function render() {
-	le.render();
+	renderer.clear();
+	renderer.render();
 }
 ```
-This is everything that is required to get started. From here it is very easy to modify the code to try and do different cool things with it!
+This is everything that is required to get started. From here it is easy to modify the code to try and do different cool things with it! The full source from this tutorial can be downloaded [here](http://corybeams.com/le/tutorials/getting-started.rar).
