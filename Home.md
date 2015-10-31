@@ -1,3 +1,3 @@
 Welcome to the LightingEngine wiki!
 
-All the information that is needed to use the Lighting Engine can be found in this wiki. Each wiki page should have a code example to make things easier to understand. I also made a quick [[getting started|Getting Started]] tutorial which explains the basics and what you need to do to get started. This tutorial does expect you know the basics of HTML and Javascript.
+API documentation of the Lighting Engine is not found on this wiki, it is located [here](http://corybeams.com/le/docs/). The wiki contains extra information that should be helpful like tutorials and guides. The [[getting started|Getting Started]] tutorial is the first place to look. It explains the basics of the engine and what you need to do to get up and running. This tutorial does expect you know the basics of HTML and JavaScript.
