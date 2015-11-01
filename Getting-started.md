@@ -1,10 +1,9 @@
 ### Setting up the HTML
-First your going to need all the files in the [dist](https://github.com/Jaloko/LightingEngine/tree/master/dist) folder to be put somewhere you can use them. I typically put them in a folder called 'js' within my project folder. They need to be referenced in the header of your HTML document.
+First your going to need the Lighting Engine source. The file should be called 'le.min.js' in the [dist](https://github.com/Jaloko/LightingEngine/tree/master/dist) folder, put it somewhere you can use it. I typically put it in a folder called 'js' within my project folder. It needs to be referenced in the header of your HTML document.
 
 ```html
 <html>
 	<head>
-		<script type="text/javascript" src="js/gl-matrix-min.js"></script>
 		<script type="text/javascript" src="js/le.min.js"></script>
 ```
 
